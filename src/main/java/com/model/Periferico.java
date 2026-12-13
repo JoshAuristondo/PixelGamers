@@ -18,7 +18,7 @@ public class Periferico extends ProductoPedido implements Embalable
      * @param mesesGarantiaExtendida recibe los meses de garantia extendida (lo verifica usando el setter)
      *
      */
-    protected Periferico(String nombre, int precioBase, String plataforma, Cliente cliente, String tipoConexion, int mesesGarantiaExtendida) {
+    public Periferico(String nombre, int precioBase, String plataforma, Cliente cliente, String tipoConexion, int mesesGarantiaExtendida) {
         super(nombre, precioBase, plataforma, cliente);
 
         setTipoConexion(tipoConexion);

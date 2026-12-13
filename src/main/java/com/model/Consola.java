@@ -17,7 +17,7 @@ public class Consola extends ProductoPedido implements Embalable
      * @param controlAdicional recibe el indicador de control adicional como booleano
      *
      */
-    protected Consola(String nombre, int precioBase, String plataforma, Cliente cliente, int capacidad, boolean controlAdicional)
+    public Consola(String nombre, int precioBase, String plataforma, Cliente cliente, int capacidad, boolean controlAdicional)
     {
         super(nombre, precioBase, plataforma, cliente);
 

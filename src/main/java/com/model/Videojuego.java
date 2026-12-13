@@ -20,7 +20,7 @@ public class Videojuego extends ProductoPedido implements Embalable
      * @param clasificacionEdad recibe la clasificacion como un caracter (lo verifica usando el setter)
      */
 
-    protected Videojuego(String nombre, int precioBase, String plataforma, Cliente cliente, String formato, char clasificacionEdad)
+    public Videojuego(String nombre, int precioBase, String plataforma, Cliente cliente, String formato, char clasificacionEdad)
     {
         super(nombre, precioBase, plataforma, cliente);
 
