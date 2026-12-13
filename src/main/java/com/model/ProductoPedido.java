@@ -10,7 +10,7 @@ public abstract class ProductoPedido
 {
     private String id;
     private String nombre;
-    private int precio;
+    private int precioBase;
     private String plataforma;
 
     /**
@@ -18,14 +18,14 @@ public abstract class ProductoPedido
      * Recibe los parametros para construir el producto, sin incluir el id
      *
      * @param nombre recibe el nombre como texto del producto (lo verifica usando el setter)
-     * @param precio recibe el precio como entero (lo verifica usando el setter)
+     * @param precioBase recibe el precio como entero (lo verifica usando el setter)
      * @param plataforma recibe el tipo de plataforma como texto (lo verifica usando el setter)
      *
      * */
-    protected ProductoPedido(String nombre, int precio, String plataforma)
+    protected ProductoPedido(String nombre, int precioBase, String plataforma)
     {
         setNombre(nombre);
-        setPrecio(precio);
+        setPrecioBase(precioBase);
         setPlataforma(plataforma);
     }
 
@@ -56,16 +56,16 @@ public abstract class ProductoPedido
         this.nombre = nombre;
     }
 
-    public int getPrecio() {
-        return precio;
+    public int getPrecioBase() {
+        return precioBase;
     }
 
-    /** @param precio recibe por parametro un numero entero que debe estar entre 5000 y 1500000
+    /** @param precioBase recibe por parametro un numero entero que debe estar entre 5000 y 1500000
      * @throws IllegalArgumentException si el parametro no esta dentro del rango*/
-    public void setPrecio(int precio)
+    public void setPrecioBase(int precioBase)
     {
-        if(precio < 5000 || precio > 1500000) throw new IllegalArgumentException("Precio fuera de rango.");
-        this.precio = precio;
+        if(precioBase < 5000 || precioBase > 1500000) throw new IllegalArgumentException("Precio fuera de rango.");
+        this.precioBase = precioBase;
     }
 
 
@@ -85,6 +85,6 @@ public abstract class ProductoPedido
     /** @return tipo del registro: "Videojuego", "Consola", "Periferico". */
     public abstract String getTipo();
 
-    /** @return un texto con las instrucciones de embalaje y entrega según el tipo de producto (envío digital por correo, caja acolchada para consolas y periféricos, o sobre burbuja para juegos físicos), implementado por Videoj uego, Consola y Periferico*/
-    public abstract String generarEtiquetaDespacho();
+    /** @return un double con el precio calculado por tipo*/
+    public abstract double calcularCostoProducto();
 }
