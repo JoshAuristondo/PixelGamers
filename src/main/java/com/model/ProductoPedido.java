@@ -13,6 +13,10 @@ public abstract class ProductoPedido
     private int precioBase;
     private String plataforma;
 
+    private Estado estadoActual;
+
+    private static final List<String> PLATAFORMAS_PERMITIDAS = List.of("PlayStation", "Xbox", "Nintendo", "PC");
+
     /**
      * <P> Constructor parametrizado </P>
      * Recibe los parametros para construir el producto, sin incluir el id
@@ -27,6 +31,8 @@ public abstract class ProductoPedido
         setNombre(nombre);
         setPrecioBase(precioBase);
         setPlataforma(plataforma);
+
+        estadoActual = Estado.REGISTRADO;
     }
 
 
@@ -77,7 +83,6 @@ public abstract class ProductoPedido
      * @throws IllegalArgumentException si el parametro no esta dentro de la lista de plataformas permitidas*/
     public void setPlataforma(String plataforma)
     {
-        List<String> PLATAFORMAS_PERMITIDAS = List.of("PlayStation", "Xbox", "Nintendo", "PC");
         if (plataforma == null || plataforma.isBlank() || !PLATAFORMAS_PERMITIDAS.contains(plataforma)) throw new IllegalArgumentException("Tipo de plataforma no valido.");
         this.plataforma = plataforma;
     }
@@ -87,4 +92,23 @@ public abstract class ProductoPedido
 
     /** @return un double con el precio calculado por tipo*/
     public abstract double calcularCostoProducto();
+
+
+    public Estado getEstadoActual()
+    {
+        return estadoActual;
+    }
+
+    public boolean estaEntregado()
+    {
+        return estadoActual.esUltimoEstado();
+    }
+
+    public void siguienteEstado() {
+        if (estadoActual.esUltimoEstado()) {
+            throw new IllegalStateException("El producto ya se encuentra en su estado final (" + estadoActual + ").");
+        }
+        estadoActual = estadoActual.siguienteEstado();
+    }
+
 }

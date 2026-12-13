@@ -71,13 +71,6 @@ public class Consola extends ProductoPedido implements Embalable
         return costo;
     }
 
-    /*
-     * ue retorna un texto con las instrucciones de embalaje y entrega según el tipo de producto
-     * (envío digital por correo, caja acolchada para consolas y periféricos, o sobre burbuja para juegos físicos),
-     * implementado por Videojuego, Consola y Periferico.
-     * */
-
-
     @Override
     public String generarEtiquetaDespacho() {
         return "Tipo de envio del producto de tipo "+ getTipo() + ": \n Caja Acolchada";
