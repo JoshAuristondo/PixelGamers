@@ -18,8 +18,11 @@ public class Periferico extends ProductoPedido implements Embalable
      * @param mesesGarantiaExtendida recibe los meses de garantia extendida (lo verifica usando el setter)
      *
      */
-    protected Periferico(String nombre, int precioBase, String plataforma, String tipoConexion, int mesesGarantiaExtendida) {
-        super(nombre, precioBase, plataforma);
+    protected Periferico(String nombre, int precioBase, String plataforma, Cliente cliente, String tipoConexion, int mesesGarantiaExtendida) {
+        super(nombre, precioBase, plataforma, cliente);
+
+        setTipoConexion(tipoConexion);
+        setMesesGarantiaExtendida(mesesGarantiaExtendida);
     }
 
     public String getTipoConexion() {
@@ -44,6 +47,11 @@ public class Periferico extends ProductoPedido implements Embalable
         if(mesesGarantiaExtendida < 0 || mesesGarantiaExtendida > 24) throw new IllegalArgumentException("Garantia fuera de rango.");
 
         this.mesesGarantiaExtendida = mesesGarantiaExtendida;
+    }
+
+    @Override
+    public String getPrefijoId() {
+        return "PER";
     }
 
     @Override

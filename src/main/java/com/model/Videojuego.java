@@ -20,9 +20,9 @@ public class Videojuego extends ProductoPedido implements Embalable
      * @param clasificacionEdad recibe la clasificacion como un caracter (lo verifica usando el setter)
      */
 
-    protected Videojuego(String nombre, int precioBase, String plataforma, String formato, char clasificacionEdad)
+    protected Videojuego(String nombre, int precioBase, String plataforma, Cliente cliente, String formato, char clasificacionEdad)
     {
-        super(nombre, precioBase, plataforma);
+        super(nombre, precioBase, plataforma, cliente);
 
         setFormato(formato);
         setClasificacionEdad(clasificacionEdad);
@@ -60,6 +60,11 @@ public class Videojuego extends ProductoPedido implements Embalable
         }
 
         this.clasificacionEdad = clasificacionEdad;
+    }
+
+    @Override
+    public String getPrefijoId() {
+        return "JUE";
     }
 
     @Override

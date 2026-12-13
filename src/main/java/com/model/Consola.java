@@ -17,9 +17,9 @@ public class Consola extends ProductoPedido implements Embalable
      * @param controlAdicional recibe el indicador de control adicional como booleano
      *
      */
-    protected Consola(String nombre, int precioBase, String plataforma, int capacidad, boolean controlAdicional)
+    protected Consola(String nombre, int precioBase, String plataforma, Cliente cliente, int capacidad, boolean controlAdicional)
     {
-        super(nombre, precioBase, plataforma);
+        super(nombre, precioBase, plataforma, cliente);
 
         setCapacidad(capacidad);
         setControlAdicional(controlAdicional);
@@ -48,6 +48,11 @@ public class Consola extends ProductoPedido implements Embalable
     }
 
     @Override
+    public String getPrefijoId() {
+        return "CON";
+    }
+
+    @Override
     public String getTipo() {
         return "Consola";
     }
@@ -66,7 +71,7 @@ public class Consola extends ProductoPedido implements Embalable
         double costo = getPrecioBase();
 
         if(isControlAdicional()) costo += 35000;
-        if(getCapacidad() > 1000) costo *= 15000;
+        if(getCapacidad() > 1000) costo += 15000;
 
         return costo;
     }

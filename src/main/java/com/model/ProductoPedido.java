@@ -8,12 +8,15 @@ import java.util.List;
  * */
 public abstract class ProductoPedido
 {
+
     private String id;
     private String nombre;
     private int precioBase;
     private String plataforma;
 
     private Estado estadoActual;
+
+    private Cliente cliente;
 
     private static final List<String> PLATAFORMAS_PERMITIDAS = List.of("PlayStation", "Xbox", "Nintendo", "PC");
 
@@ -26,12 +29,12 @@ public abstract class ProductoPedido
      * @param plataforma recibe el tipo de plataforma como texto (lo verifica usando el setter)
      *
      * */
-    protected ProductoPedido(String nombre, int precioBase, String plataforma)
+    protected ProductoPedido(String nombre, int precioBase, String plataforma, Cliente cliente)
     {
         setNombre(nombre);
         setPrecioBase(precioBase);
         setPlataforma(plataforma);
-
+        setCliente(cliente);
         estadoActual = Estado.REGISTRADO;
     }
 
@@ -45,10 +48,27 @@ public abstract class ProductoPedido
      * @throws IllegalArgumentException si el parametro es nulo o vacio*/
     public void setId(String id)
     {
-        if (id == null || id.isBlank()) throw new IllegalArgumentException("El identificador no puede ser nulo ni vacio");
+        if (this.id != null) {
+            throw new IllegalStateException("El identificador no puede modificarse una vez registrado.");
+        }
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("El identificador no puede estar vacío.");
+        }
 
-        this.id = id;
+        String idLimpio = id.trim().toUpperCase();
+        String prefijo = getPrefijoId();
+        String regex = "^" + prefijo + "-\\d{4}$";
+
+        if (!idLimpio.matches(regex)) {
+            throw new IllegalArgumentException(
+                    "Formato de código inválido para " + getTipo() + ". Debe ser " + prefijo + "-0000 (ej: " + prefijo + "-2045)."
+            );
+        }
+
+        this.id = idLimpio;
     }
+
+    public abstract String getPrefijoId();
 
     public String getNombre() {
         return nombre;
@@ -93,6 +113,18 @@ public abstract class ProductoPedido
     /** @return un double con el precio calculado por tipo*/
     public abstract double calcularCostoProducto();
 
+
+    public Cliente getCliente()
+    {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        if (cliente == null) {
+            throw new IllegalArgumentException("El producto debe estar asociado a un cliente.");
+        }
+        this.cliente = cliente;
+    }
 
     public Estado getEstadoActual()
     {
