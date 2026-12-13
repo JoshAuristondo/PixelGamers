@@ -131,6 +131,11 @@ public abstract class ProductoPedido
         return estadoActual;
     }
 
+    public void cargarEstadoDesdeBD(Estado estado) {
+        if (estado == null) throw new IllegalArgumentException("Estado inválido.");
+        this.estadoActual = estado;
+    }
+
     public boolean estaEntregado()
     {
         return estadoActual.esUltimoEstado();
