@@ -2,7 +2,7 @@ package com.model;
 
 import java.util.List;
 
-public class Periferico extends ProductoPedido
+public class Periferico extends ProductoPedido implements Embalable
 {
     private String tipoConexion;
     private int mesesGarantiaExtendida;
@@ -68,5 +68,11 @@ public class Periferico extends ProductoPedido
         costo += costoAñadido;
 
         return costo;
+    }
+
+
+    @Override
+    public String generarEtiquetaDespacho() {
+        return "Tipo de envio del producto de tipo "+ getTipo() + ": \n Caja Acolchada";
     }
 }

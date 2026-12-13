@@ -1,6 +1,7 @@
 package com.model;
 
-public class Consola extends ProductoPedido{
+public class Consola extends ProductoPedido implements Embalable
+{
 
     private int capacidad;
     private boolean controlAdicional;
@@ -68,5 +69,17 @@ public class Consola extends ProductoPedido{
         if(getCapacidad() > 1000) costo *= 15000;
 
         return costo;
+    }
+
+    /*
+     * ue retorna un texto con las instrucciones de embalaje y entrega según el tipo de producto
+     * (envío digital por correo, caja acolchada para consolas y periféricos, o sobre burbuja para juegos físicos),
+     * implementado por Videojuego, Consola y Periferico.
+     * */
+
+
+    @Override
+    public String generarEtiquetaDespacho() {
+        return "Tipo de envio del producto de tipo "+ getTipo() + ": \n Caja Acolchada";
     }
 }

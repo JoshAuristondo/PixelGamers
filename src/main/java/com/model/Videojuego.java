@@ -2,7 +2,8 @@ package com.model;
 
 import java.util.List;
 
-public class Videojuego extends ProductoPedido{
+public class Videojuego extends ProductoPedido implements Embalable
+{
 
     private String formato;
     private char clasificacionEdad;
@@ -80,15 +81,16 @@ public class Videojuego extends ProductoPedido{
         double costo = getPrecioBase();
         String formato = getFormato();
 
-        if (formato.equals("Físico"))
-        {
-            costo += 6000;
-        }
-        else
-        {
-            costo = costo * .9;
-        }
-
+        costo = formato.equals("Físico") ? costo + 6000 : costo * .9;
         return costo;
+    }
+
+
+    @Override
+    public String generarEtiquetaDespacho() {
+
+        String tipoDespacho = formato.equals("Físico") ? "Sobre burbuja" : "Correo";
+
+        return "Tipo de envio del producto de tipo " + getTipo() + "\n" + tipoDespacho;
     }
 }
