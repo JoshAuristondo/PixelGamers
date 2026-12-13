@@ -3,6 +3,8 @@ module com.view.pixelgamers {
     requires javafx.fxml;
 
 
-    opens com.view.pixelgamers to javafx.fxml;
-    exports com.view.pixelgamers;
+    exports com;
+    opens com to javafx.fxml;
+    exports com.controller;
+    opens com.controller to javafx.fxml;
 }
