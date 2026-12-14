@@ -8,4 +8,5 @@ module com.view.pixelgamers {
     opens com to javafx.fxml;
     exports com.controller;
     opens com.controller to javafx.fxml;
+    opens com.model to javafx.base;
 }

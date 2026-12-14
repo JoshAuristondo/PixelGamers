@@ -43,7 +43,7 @@ CREATE TABLE producto_pedido (
 -- Datos ficticios de prueba (opcional, para verificar la tabla principal)
 INSERT INTO cliente (rut, nombre_completo, telefono, correo) VALUES
                                                                  ('12345678-5', 'Camila Rojas', '987654321', 'camila.rojas@correo.cl'),
-                                                                 ('19876543-2', 'Diego Morales', '912345678', 'diego.morales@correo.cl');
+                                                                 ('19876543-0', 'Diego Morales', '912345678', 'diego.morales@correo.cl');
 
 INSERT INTO producto_pedido (
     id, tipo, nombre, precio_base, plataforma, estado, cliente_rut,
@@ -52,3 +52,4 @@ INSERT INTO producto_pedido (
       ('JUE-2045', 'Videojuego', 'The Legend of Zelda: Tears of the Kingdom', 59990, 'Nintendo', 'REGISTRADO', '12345678-5', 'Físico', 'E', NULL, NULL, NULL, NULL),
       ('CON-0118', 'Consola', 'PlayStation 5 Slim', 549990, 'PlayStation', 'EN_PREPARACION', '19876543-2', NULL, NULL, 1024, TRUE, NULL, NULL),
       ('PER-0301', 'Periferico', 'Audífonos Gamer Pro', 45000, 'PC', 'LISTO_PARA_ENTREGA', '12345678-5', NULL, NULL, NULL, NULL, 'Inalámbrico', 12);
+

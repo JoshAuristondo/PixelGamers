@@ -10,6 +10,6 @@ public interface GenericoDAO<T, ID>
     void actualizar(T entidad) throws SQLException;
     void eliminar(ID id) throws SQLException;
     Optional<T> buscarPorId(ID id) throws SQLException;
-    List<T> listarTodos() throws SQLException;
+    List<T> listarTodos() throws PersistenciaException;
     boolean existe(ID id) throws SQLException;
 }
