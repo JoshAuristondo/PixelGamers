@@ -43,7 +43,7 @@ CREATE TABLE producto_pedido (
 -- Datos ficticios de prueba (opcional, para verificar la tabla principal)
 INSERT INTO cliente (rut, nombre_completo, telefono, correo) VALUES
                                                                  ('12345678-5', 'Camila Rojas', '987654321', 'camila.rojas@correo.cl'),
-                                                                 ('19876543-2', 'Diego Morales', '912345678', 'diego.morales@correo.cl');
+                                                                 ('19876543-0', 'Diego Morales', '912345678', 'diego.morales@correo.cl');
 
 INSERT INTO producto_pedido (
     id, tipo, nombre, precio_base, plataforma, estado, cliente_rut,
