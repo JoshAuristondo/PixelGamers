@@ -7,8 +7,8 @@ import java.sql.SQLException;
 public class ConexionBD {
 
     private static final String URL = "jdbc:mysql://localhost:3306/pixel_gamers";
-    private static final String USUARIO = "benja";
-    private static final String CLAVE = "cholo";
+    private static final String USUARIO = "root";
+    private static final String CLAVE = "1234";
 
     private ConexionBD() {
     }
