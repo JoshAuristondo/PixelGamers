@@ -9,6 +9,7 @@ import java.util.List;
 
 public interface IProductoPedidoDAO extends GenericoDAO<ProductoPedido, String>
 {
+
     List<ProductoPedido> buscarYFiltrar(String textoBusqueda, String tipoFiltro) throws PersistenciaException;
     void actualizarEstado(String id, Estado nuevoEstado) throws PersistenciaException;
 }

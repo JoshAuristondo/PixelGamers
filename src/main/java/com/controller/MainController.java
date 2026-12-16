@@ -208,11 +208,46 @@ public class MainController {
 
     private void cargarProductos() {
         try {
-            tablaProductos.setItems(FXCollections.observableArrayList(productoDAO.listarTodos()));
+            String tipo = cmbFiltroTipo.getValue();
+
+            if (tipo.equals("Todos"))
+            {
+                tablaProductos.setItems(FXCollections.observableArrayList(productoDAO.listarTodos()));
+            }
+            else
+            {
+                tablaProductos.setItems(FXCollections.observableArrayList(
+                        productoDAO.buscarYFiltrar(txtBuscar.getText(), cmbFiltroTipo.getValue())));
+            }
+
         } catch (PersistenciaException ex) {
             mostrarError(ex.getMessage());
         }
     }
+
+
+    @FXML
+    private void onSeleccionTipo()
+    {
+        String tipo = cmbTipo.getValue();
+
+        switch (tipo)
+        {
+            case "Videojuego":
+                txtIdProducto.setPromptText("JUE-XXXX");
+                break;
+            case "Consola":
+                txtIdProducto.setPromptText("CON-XXXX");
+                break;
+            case "Periferico":
+                txtIdProducto.setPromptText("PER-XXXX");
+                break;
+            default:
+                txtIdProducto.setPromptText("Seleccione Tipo");
+                break;
+        }
+    }
+
 
     @FXML
     private void onBuscarProducto() {
