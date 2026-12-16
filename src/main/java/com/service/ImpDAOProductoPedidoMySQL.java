@@ -353,7 +353,7 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
     public List<ProductoPedido> listarTodos() throws PersistenciaException {
         List<ProductoPedido> lista = new ArrayList<>();
         String sql = "SELECT id,tipo,nombre,precio_Base,plataforma,estado,telefono,correo,correo,clasificacion_edad,capacidad" +
-                "control_adicional, FROM producto_pedido";
+                "control_adicional FROM producto_pedido";
         try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql))
         {
