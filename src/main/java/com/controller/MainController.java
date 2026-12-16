@@ -168,6 +168,12 @@ public class MainController {
         tablaProductos.getSelectionModel().selectedItemProperty().addListener((obs, ant, p) -> {
             if (p != null) llenarFormulario(p);
         });
+
+        cmbFiltroTipo.valueProperty().addListener((obs, ant, nuevoFiltro) -> {
+            if (nuevoFiltro != null) {
+                cargarProductos();
+            }
+        });
     }
 
     private void mostrarCamposPorTipo(String tipo) {
@@ -208,23 +214,14 @@ public class MainController {
 
     private void cargarProductos() {
         try {
+            String texto = txtBuscar.getText();
             String tipo = cmbFiltroTipo.getValue();
-
-            if (tipo.equals("Todos"))
-            {
-                tablaProductos.setItems(FXCollections.observableArrayList(productoDAO.listarTodos()));
-            }
-            else
-            {
-                tablaProductos.setItems(FXCollections.observableArrayList(
-                        productoDAO.buscarYFiltrar(txtBuscar.getText(), cmbFiltroTipo.getValue())));
-            }
-
+            tablaProductos.setItems(FXCollections.observableArrayList(
+                    productoDAO.buscarYFiltrar(texto, tipo)));
         } catch (PersistenciaException ex) {
             mostrarError(ex.getMessage());
         }
     }
-
 
     @FXML
     private void onSeleccionTipo()
@@ -251,12 +248,14 @@ public class MainController {
 
     @FXML
     private void onBuscarProducto() {
-        try {
-            tablaProductos.setItems(FXCollections.observableArrayList(
-                    productoDAO.buscarYFiltrar(txtBuscar.getText(), cmbFiltroTipo.getValue())));
-        } catch (PersistenciaException ex) {
-            mostrarError(ex.getMessage());
-        }
+        cargarProductos();
+    }
+
+    @FXML
+    private void onLimpiarFiltro() {
+        txtBuscar.clear();
+        cmbFiltroTipo.setValue("Todos");
+        cargarProductos();
     }
 
     @FXML
