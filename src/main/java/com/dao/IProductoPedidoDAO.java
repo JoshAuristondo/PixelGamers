@@ -6,7 +6,7 @@ import com.model.ProductoPedido;
 import java.sql.SQLException;
 import java.util.List;
 
-public interface IProductoPedidoDAO extends GenericoDAO<Cliente, String>
+public interface IProductoPedidoDAO extends GenericoDAO<ProductoPedido, String>
 {
-    List<ProductoPedido> buscarYFiltrar(String textoBusqueda, String tipoFiltro) throws SQLException;
+    List<ProductoPedido> buscarYFiltrar(String textoBusqueda, String tipoFiltro) throws PersistenciaException;
 }
