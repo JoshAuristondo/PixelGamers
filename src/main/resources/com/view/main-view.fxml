@@ -4,21 +4,108 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="10" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.controller.MainController"
-      prefWidth="650" prefHeight="400">
-    <padding>
-        <Insets top="10" right="10" bottom="10" left="10"/>
-    </padding>
+<TabPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.controller.MainController"
+         tabClosingPolicy="UNAVAILABLE" prefWidth="900" prefHeight="650">
 
-    <Label text="Clientes"/>
+    <Tab text="Clientes">
+        <VBox spacing="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
 
-    <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS">
-        <columns>
-            <TableColumn fx:id="colRut" text="RUT"/>
-            <TableColumn fx:id="colNombre" text="Nombre completo"/>
-            <TableColumn fx:id="colTelefono" text="Teléfono"/>
-            <TableColumn fx:id="colCorreo" text="Correo"/>
-        </columns>
-    </TableView>
-</VBox>
+            <GridPane hgap="10" vgap="8">
+                <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRut" promptText="12345678-5" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Teléfono" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtTelefono" promptText="9 dígitos" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                <Label text="Correo" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtCorreo" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="Agregar" onAction="#onAgregarCliente"/>
+                <Button text="Actualizar" onAction="#onActualizarCliente"/>
+                <Button text="Eliminar" onAction="#onEliminarCliente"/>
+                <Button text="Limpiar" onAction="#onLimpiarCliente"/>
+            </HBox>
+
+            <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colRut" text="RUT" prefWidth="120"/>
+                    <TableColumn fx:id="colNombre" text="Nombre completo" prefWidth="220"/>
+                    <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="110"/>
+                    <TableColumn fx:id="colCorreo" text="Correo" prefWidth="220"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </Tab>
+    <Tab text="Productos">
+        <VBox spacing="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+            <HBox spacing="10">
+                <TextField fx:id="txtBuscar" promptText="Buscar por nombre o código" prefWidth="260"/>
+                <ComboBox fx:id="cmbFiltroTipo"/>
+                <Button text="Buscar" onAction="#onBuscarProducto"/>
+            </HBox>
+
+            <GridPane hgap="10" vgap="8">
+                <Label text="Código" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtIdProducto" promptText="JUE-2045" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Nombre" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtNombreProducto" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Precio base" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPrecio" promptText="5000 a 1500000" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Plataforma" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="cmbPlataforma" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Cliente" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbCliente" prefWidth="230" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Tipo" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="cmbTipo" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+            </GridPane>
+
+            <HBox fx:id="boxVideojuego" spacing="10">
+                <Label text="Formato"/>
+                <ComboBox fx:id="cmbFormato"/>
+                <Label text="Clasificación"/>
+                <ComboBox fx:id="cmbClasificacion"/>
+            </HBox>
+
+            <HBox fx:id="boxConsola" spacing="10">
+                <Label text="Capacidad (GB)"/>
+                <TextField fx:id="txtCapacidad" prefWidth="90"/>
+                <CheckBox fx:id="chkControl" text="Control adicional"/>
+            </HBox>
+
+            <HBox fx:id="boxPeriferico" spacing="10">
+                <Label text="Conexión"/>
+                <ComboBox fx:id="cmbConexion"/>
+                <Label text="Meses de garantía"/>
+                <TextField fx:id="txtGarantia" prefWidth="60"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <Button text="Agregar" onAction="#onAgregarProducto"/>
+                <Button text="Actualizar" onAction="#onActualizarProducto"/>
+                <Button text="Eliminar" onAction="#onEliminarProducto"/>
+                <Button text="Siguiente estado" onAction="#onSiguienteEstado"/>
+                <Button text="Limpiar" onAction="#onLimpiarProducto"/>
+            </HBox>
+
+            <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colIdProd" text="Código" prefWidth="90"/>
+                    <TableColumn fx:id="colTipoProd" text="Tipo" prefWidth="90"/>
+                    <TableColumn fx:id="colNombreProd" text="Nombre" prefWidth="220"/>
+                    <TableColumn fx:id="colPrecioProd" text="Precio base" prefWidth="90"/>
+                    <TableColumn fx:id="colCostoProd" text="Costo final" prefWidth="90"/>
+                    <TableColumn fx:id="colPlataformaProd" text="Plataforma" prefWidth="100"/>
+                    <TableColumn fx:id="colEstadoProd" text="Estado" prefWidth="130"/>
+                    <TableColumn fx:id="colClienteProd" text="Cliente (RUT)" prefWidth="110"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </Tab>
+</TabPane>
