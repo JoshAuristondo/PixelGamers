@@ -243,7 +243,6 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
         }
 
     }
-
     public void actualizarEstado(String id, Estado nuevoEstado) throws PersistenciaException {
         String sql = "UPDATE producto_pedido SET estado = ? WHERE id = ?";
 
@@ -261,7 +260,6 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
             throw new PersistenciaException("Error al actualizar el estado: " + ex.getMessage(), ex);
         }
     }
-
     @Override
     public void eliminar(String s) throws PersistenciaException {
         String sql = "DELETE FROM producto_pedido WHERE id = ?";
@@ -354,12 +352,8 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
     @Override
     public List<ProductoPedido> listarTodos() throws PersistenciaException {
         List<ProductoPedido> lista = new ArrayList<>();
-        String sql = "SELECT id, tipo, nombre, precio_base, plataforma, estado, " +
-                "formato, clasificacion_edad, capacidad, control_adicional, " +
-                "tipo_conexion, meses_garantia, " +
-                "rut, nombre_completo, telefono, correo " +
-                "FROM producto_pedido " +
-                "JOIN cliente ON producto_pedido.cliente_rut = cliente.rut";
+        String sql = "SELECT id,tipo,nombre,precio_Base,plataforma,estado,telefono,correo,correo,clasificacion_edad,capacidad" +
+                "control_adicional FROM producto_pedido";
         try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql))
         {
@@ -407,7 +401,7 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
             }
         }catch(SQLException ex)
         {
-            throw new PersistenciaException("Error al listar productos: " + ex.getMessage());
+            throw new PersistenciaException("Error al listar clientes: " + ex.getMessage());
         }
         return  lista;
     }
