@@ -14,7 +14,7 @@ public class App extends Application {
     {
         FXMLLoader loader = new FXMLLoader(App.class.getResource("view/main-view.fxml"));
         Scene scene = new Scene(loader.load());
-        stage.setTitle("Pixel Gamers - Tu tienda de videojuegos de confianza");
+        stage.setTitle("Pixel Gamers");
         stage.setScene(scene);
         stage.show();
     }
