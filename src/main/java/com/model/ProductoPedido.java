@@ -132,7 +132,7 @@ public abstract class ProductoPedido
     }
 
     public void cargarEstadoDesdeBD(Estado estado) {
-        if (estado == null) throw new IllegalArgumentException("Estado inválido.");
+        if (estado == null) throw new IllegalArgumentException("Estado no valido.");
         this.estadoActual = estado;
     }
 

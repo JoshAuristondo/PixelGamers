@@ -3,6 +3,7 @@ import com.conexion.ConexionBD;
 import com.dao.IClienteDAO;
 import com.dao.PersistenciaException;
 import com.model.Cliente;
+import com.model.Estado;
 import com.model.ProductoPedido;
 
 import java.sql.Connection;
@@ -16,22 +17,81 @@ import java.util.Optional;
 public class ImpDAOClienteMySQL implements IClienteDAO
 {
     @Override
-    public void insertar(Cliente entidad) throws SQLException {
+    public void insertar(Cliente entidad) throws PersistenciaException {
+        String sql = "INSERT INTO cliente (rut,nombre_completo,telefono,correo) " +
+                "VALUES(?,?,?,?)";
 
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, entidad.getRut());
+            ps.setString(2, entidad.getNombreCompleto());
+            ps.setString(3, entidad.getTelefono());
+            ps.setString(4, entidad.getCorreo());
+
+
+            ps.executeUpdate();
+        } catch (SQLException ex) {
+            throw new PersistenciaException("Error al insertar cliente " + ex.getMessage());
+        }
     }
 
     @Override
-    public void actualizar(Cliente entidad) throws SQLException {
+    public void actualizar(Cliente entidad) throws PersistenciaException {
+        String sql = "UPDATE cliente SET nombre_completo = ?,telefono = ?,correo = ?" +
+                " WHERE rut = ?";
 
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, entidad.getNombreCompleto());
+            ps.setString(2, entidad.getTelefono());
+            ps.setString(3, entidad.getCorreo());
+            ps.setString(4, entidad.getRut());
+            ps.executeUpdate();
+        } catch (SQLException ex) {
+            throw new PersistenciaException("Error al actualizar cliente " + ex.getMessage());
+        }
     }
 
     @Override
-    public void eliminar(String s) throws SQLException {
+    public void actualizarEstado(String rut, Estado nuevoEstado) throws PersistenciaException {
+        String sql = "UPDATE cliente SET estado = ? WHERE rut = ?";
 
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, nuevoEstado.name());
+            ps.setString(2, rut);
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No existe un producto con id " + rut);
+            }
+        } catch (SQLException ex) {
+            throw new PersistenciaException("Error al actualizar el estado: " + ex.getMessage(), ex);
+        }
     }
 
     @Override
-    public Optional<Cliente> buscarPorId(String s) throws SQLException {
+    public void eliminar(String rut) throws PersistenciaException {
+        String sql = "DELETE FROM cliente WHERE rut = ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, rut);
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No existe un cliente con rut =  " + rut);
+            }
+        } catch (SQLException ex) {
+            throw new PersistenciaException("Error al eliminar cliente " + ex.getMessage());
+        }
+    }
+
+    @Override
+    public Optional<Cliente> buscarPorId(String s) throws PersistenciaException {
         return Optional.empty();
     }
 
@@ -61,7 +121,7 @@ public class ImpDAOClienteMySQL implements IClienteDAO
     }
 
     @Override
-    public boolean existe(String s) throws SQLException {
+    public boolean existe(String s) throws PersistenciaException {
         return false;
     }
 }
