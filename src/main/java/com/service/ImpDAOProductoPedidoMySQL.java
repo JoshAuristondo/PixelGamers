@@ -119,7 +119,7 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
                 ps.setString(3, entidad.getNombre());
                 ps.setInt(4, entidad.getPrecioBase());
                 ps.setString(5, entidad.getPlataforma());
-                ps.setInt(6,1);
+                ps.setString(6,Estado.REGISTRADO.name());
                 ps.setString(7,entidad.getCliente().getRut());
                 ps.setString(8,((Videojuego) entidad).getFormato());
                 ps.setString(9, Character.toString(((Videojuego) entidad).getClasificacionEdad()));
@@ -190,7 +190,7 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
                 ps.setString(2, entidad.getNombre());
                 ps.setInt(3, entidad.getPrecioBase());
                 ps.setString(4, entidad.getPlataforma());
-                ps.setInt(5, entidad.getEstadoActual().getId());
+                ps.setString(5, entidad.getEstadoActual().name());
                 ps.setString(6, ((Videojuego) entidad).getFormato());
                 ps.setString(7,Character.toString(((Videojuego) entidad).getClasificacionEdad()));
                 ps.setString(8,entidad.getId());
@@ -243,6 +243,7 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
         }
 
     }
+
     public void actualizarEstado(String id, Estado nuevoEstado) throws PersistenciaException {
         String sql = "UPDATE producto_pedido SET estado = ? WHERE id = ?";
 
@@ -280,22 +281,21 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
 
     @Override
     public Optional<ProductoPedido> buscarPorId(String idBuscado) throws PersistenciaException {
-        String sql = "SELECT id, tipo, nombre, precio_base, plataforma, estado, " +
-                "formato, clasificacion_edad, capacidad, control_adicional, " +
-                "tipo_conexion, meses_garantia, " +
-                "rut, nombre_completo, telefono, correo " +
-                "FROM producto_pedido " +
-                "JOIN cliente ON producto_pedido.cliente_rut = cliente.rut";
+        String sql = "SELECT p.id, p.tipo, p.nombre, p.precio_base, p.plataforma, p.estado, " +
+                "p.formato, p.clasificacion_edad, p.capacidad, p.control_adicional, " +
+                "p.tipo_conexion, p.meses_garantia, " +
+                "c.rut, c.nombre_completo, c.telefono, c.correo " +
+                "FROM producto_pedido p " +
+                "JOIN cliente c ON p.cliente_rut = c.rut " +
+                "WHERE p.id = ?";
 
         try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setString(1, idBuscado.trim().toUpperCase());
 
-            try (ResultSet rs = ps.executeQuery())
-            {
-                if (rs.next())
-                {
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
                     String id = rs.getString("id");
                     String tipo = rs.getString("tipo");
                     String nombre = rs.getString("nombre");
@@ -310,57 +310,49 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
                             rs.getString("correo"));
 
                     ProductoPedido producto;
-                    if (tipo.equals("Videojuego"))
-                    {
+                    if ("Videojuego".equals(tipo)) {
                         String formato = rs.getString("formato");
                         char clasificacion = rs.getString("clasificacion_edad").charAt(0);
                         producto = new Videojuego(nombre, precioBase, plataforma, cliente, formato, clasificacion);
-                    }
-                    else if (tipo.equals("Consola"))
-                    {
+                    } else if ("Consola".equals(tipo)) {
                         int capacidad = rs.getInt("capacidad");
                         boolean controlAdicional = rs.getBoolean("control_adicional");
                         producto = new Consola(nombre, precioBase, plataforma, cliente, capacidad, controlAdicional);
-                    }
-                    else if (tipo.equals("Periferico"))
-                    {
+                    } else if ("Periferico".equals(tipo)) {
                         String tipoConexion = rs.getString("tipo_conexion");
                         int mesesGarantia = rs.getInt("meses_garantia");
                         producto = new Periferico(nombre, precioBase, plataforma, cliente, tipoConexion, mesesGarantia);
-                    }
-                    else
-                    {
+                    } else {
                         throw new PersistenciaException("Tipo de producto no valido: " + tipo);
                     }
 
                     producto.setId(id);
                     producto.cargarEstadoDesdeBD(Estado.valueOf(estado));
-
                     return Optional.of(producto);
                 }
             }
-        } catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             throw new PersistenciaException("Error al buscar producto: " + ex.getMessage(), ex);
-        } catch (IllegalArgumentException ex)
-        {
+        } catch (IllegalArgumentException ex) {
             throw new PersistenciaException("Dato inválido en la base de datos: " + ex.getMessage(), ex);
         }
         return Optional.empty();
     }
 
-    @Override
     public List<ProductoPedido> listarTodos() throws PersistenciaException {
         List<ProductoPedido> lista = new ArrayList<>();
-        String sql = "SELECT id,tipo,nombre,precio_Base,plataforma,estado,telefono,correo,correo,clasificacion_edad,capacidad" +
-                "control_adicional FROM producto_pedido";
-        try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql))
-        {
-            ResultSet rs=ps.executeQuery();
+        String sql = "SELECT p.id, p.tipo, p.nombre, p.precio_base, p.plataforma, p.estado, " +
+                "p.formato, p.clasificacion_edad, p.capacidad, p.control_adicional, " +
+                "p.tipo_conexion, p.meses_garantia, " +
+                "c.rut, c.nombre_completo, c.telefono, c.correo " +
+                "FROM producto_pedido p " +
+                "JOIN cliente c ON p.cliente_rut = c.rut";
 
-            while(rs.next())
-            {
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
                 String id = rs.getString("id");
                 String tipo = rs.getString("tipo");
                 String nombre = rs.getString("nombre");
@@ -368,42 +360,39 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
                 String plataforma = rs.getString("plataforma");
                 String estado = rs.getString("estado");
 
-                Cliente cliente = new Cliente(rs.getString("rut"), rs.getString("nombre_completo"),
+                Cliente cliente = new Cliente(
+                        rs.getString("rut"),
+                        rs.getString("nombre_completo"),
                         rs.getString("telefono"),
                         rs.getString("correo"));
 
                 ProductoPedido producto;
-                if(tipo.equals("Videojuego"))
-                {
+                if ("Videojuego".equals(tipo)) {
                     String formato = rs.getString("formato");
                     char clasificacion = rs.getString("clasificacion_edad").charAt(0);
                     producto = new Videojuego(nombre, precioBase, plataforma, cliente, formato, clasificacion);
-                }
-                else if(tipo.equals("Consola"))
-                {
+                } else if ("Consola".equals(tipo)) {
                     int capacidad = rs.getInt("capacidad");
-                    boolean control_adicional = rs.getBoolean("control_adicional");
-                    producto = new Consola(nombre, precioBase, plataforma, cliente,capacidad ,control_adicional);
-                }
-                else if(tipo.equals("Periferico"))
-                {
+                    boolean controlAdicional = rs.getBoolean("control_adicional");
+                    producto = new Consola(nombre, precioBase, plataforma, cliente, capacidad, controlAdicional);
+                } else if ("Periferico".equals(tipo)) {
                     String tipoConexion = rs.getString("tipo_conexion");
                     int mesesGarantia = rs.getInt("meses_garantia");
-                    producto = new Periferico(nombre, precioBase, plataforma, cliente,tipoConexion,mesesGarantia);
+                    producto = new Periferico(nombre, precioBase, plataforma, cliente, tipoConexion, mesesGarantia);
+                } else {
+                    throw new PersistenciaException("Tipo de producto no valido: " + tipo);
                 }
-                else
-                {
-                    throw new PersistenciaException("Tipo de producto no valido ");
-                }
+
                 producto.setId(id);
                 producto.cargarEstadoDesdeBD(Estado.valueOf(estado));
                 lista.add(producto);
             }
-        }catch(SQLException ex)
-        {
-            throw new PersistenciaException("Error al listar clientes: " + ex.getMessage());
+        } catch (SQLException ex) {
+            throw new PersistenciaException("Error al listar productos: " + ex.getMessage(), ex);
+        } catch (IllegalArgumentException ex) {
+            throw new PersistenciaException("Dato inválido en la base de datos: " + ex.getMessage(), ex);
         }
-        return  lista;
+        return lista;
     }
 
     @Override

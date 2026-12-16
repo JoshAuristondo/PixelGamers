@@ -10,7 +10,6 @@ public interface GenericoDAO<T, ID>
 {
     void insertar(T entidad) throws PersistenciaException;
     void actualizar(T entidad) throws PersistenciaException;
-    public void actualizarEstado(String id, Estado nuevoEstado) throws PersistenciaException;
     void eliminar(ID id) throws PersistenciaException;
     Optional<T> buscarPorId(ID id) throws PersistenciaException;
     List<T> listarTodos() throws PersistenciaException;

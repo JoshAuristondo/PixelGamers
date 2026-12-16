@@ -70,7 +70,9 @@ public class MainController {
             var clientes = FXCollections.observableArrayList(clienteDAO.listarTodos());
             tablaClientes.setItems(clientes);
             cmbCliente.setItems(clientes);         // el mismo listado alimenta el combo de productos
-        } catch (PersistenciaException ex) {
+        }
+        catch (PersistenciaException ex)
+        {
             mostrarError(ex.getMessage());
         }
     }
