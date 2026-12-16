@@ -91,7 +91,33 @@ public class ImpDAOClienteMySQL implements IClienteDAO
     }
 
     @Override
-    public Optional<Cliente> buscarPorId(String s) throws PersistenciaException {
+    public Optional<Cliente> buscarPorId(String rut) throws PersistenciaException {
+        String sql = "SELECT rut,nombre_completo,telefono,correo FROM cliente WHERE rut = ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql))
+        {
+            ps.setString(1, rut.trim().replace(".", "").toUpperCase());
+
+            try (ResultSet rs = ps.executeQuery())
+            {
+                if (rs.next())
+                {
+                    Cliente encontrado = new Cliente(
+                            rs.getString("rut"),
+                            rs.getString("nombre_completo"),
+                            rs.getString("telefono"),
+                            rs.getString("correo"));
+                    return Optional.of(encontrado);
+                }
+            }
+        } catch (SQLException ex)
+        {
+            throw new PersistenciaException("Error al buscar cliente: " + ex.getMessage(), ex);
+        } catch (IllegalArgumentException ex)
+        {
+            throw new PersistenciaException("Dato inválido en la base de datos: " + ex.getMessage(), ex);
+        }
         return Optional.empty();
     }
 
@@ -121,7 +147,21 @@ public class ImpDAOClienteMySQL implements IClienteDAO
     }
 
     @Override
-    public boolean existe(String s) throws PersistenciaException {
-        return false;
+    public boolean existe(String rut) throws PersistenciaException {
+        String sql = "SELECT 1 FROM cliente WHERE rut = ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql))
+        {
+            ps.setString(1, rut.trim().replace(".", "").toUpperCase());
+
+            try (ResultSet rs = ps.executeQuery())
+            {
+                return rs.next();
+            }
+        } catch (SQLException ex)
+        {
+            throw new PersistenciaException("Error al verificar cliente: " + ex.getMessage(), ex);
+        }
     }
 }
