@@ -159,7 +159,6 @@ public class MainController {
             @Override public Cliente fromString(String s) { return null; }
         });
 
-        // Al elegir un tipo se muestran solo sus campos propios
         cmbTipo.valueProperty().addListener((obs, ant, tipo) -> mostrarCamposPorTipo(tipo));
         mostrarCamposPorTipo(null);
 
