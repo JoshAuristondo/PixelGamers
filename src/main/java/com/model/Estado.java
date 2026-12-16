@@ -5,7 +5,7 @@ public enum Estado
     REGISTRADO(1, "Registrado"),
     EN_PREPARACION(2, "En preparacion"),
     LISTO_PARA_ENTREGA(3, "Listo para entrega"),
-    ENTREGADO(4, "entregado");
+    ENTREGADO(4, "Entregado");
 
     public final int id;
     public final String texto;
