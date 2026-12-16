@@ -50,6 +50,6 @@ INSERT INTO producto_pedido (
     formato, clasificacion_edad, capacidad, control_adicional, tipo_conexion, meses_garantia
 ) VALUES
       ('JUE-2045', 'Videojuego', 'The Legend of Zelda: Tears of the Kingdom', 59990, 'Nintendo', 'REGISTRADO', '12345678-5', 'Físico', 'E', NULL, NULL, NULL, NULL),
-      ('CON-0118', 'Consola', 'PlayStation 5 Slim', 549990, 'PlayStation', 'EN_PREPARACION', '19876543-2', NULL, NULL, 1024, TRUE, NULL, NULL),
+      ('CON-0118', 'Consola', 'PlayStation 5 Slim', 549990, 'PlayStation', 'EN_PREPARACION', '19876543-0', NULL, NULL, 1024, TRUE, NULL, NULL),
       ('PER-0301', 'Periferico', 'Audífonos Gamer Pro', 45000, 'PC', 'LISTO_PARA_ENTREGA', '12345678-5', NULL, NULL, NULL, NULL, 'Inalámbrico', 12);
 
