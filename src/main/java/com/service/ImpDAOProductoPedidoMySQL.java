@@ -201,7 +201,7 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
         }
         else if(entidad instanceof Consola)
         {
-            String sql = "UPDATE producto_pedido SET tipo = ?,nombre = ?,precio_base = ?,plataforma = ?, estado = ?,capacidad = ?,control_adicional = ?" +
+            String sql = "UPDATE producto_pedido SET tipo = ?,nombre = ?,precio_base = ?,plataforma = ?, estado = ?,capacidad = ?,control_adicional = ? " +
                     "WHERE id = ?";
 
             try (Connection con = ConexionBD.getConnection();
@@ -222,7 +222,7 @@ public class ImpDAOProductoPedidoMySQL implements IProductoPedidoDAO {
         }
         else if(entidad instanceof Periferico)
         {
-            String sql = "UPDATE producto_pedido SET tipo = ?,nombre = ?,precio_base = ?,plataforma = ?, estado = ?,tipo_conexion = ?,meses_garantia = ?" +
+            String sql = "UPDATE producto_pedido SET tipo = ?,nombre = ?,precio_base = ?,plataforma = ?, estado = ?,tipo_conexion = ?,meses_garantia = ? " +
                     "WHERE id = ?";
 
             try (Connection con = ConexionBD.getConnection();

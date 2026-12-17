@@ -37,8 +37,10 @@
                     <TableColumn fx:id="colCorreo" text="Correo" prefWidth="220"/>
                 </columns>
             </TableView>
+            <Label fx:id="lblTotalCliente" style="-fx-font-weight: bold;"/>
         </VBox>
     </Tab>
+
     <Tab text="Productos">
         <VBox spacing="10">
             <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
@@ -92,6 +94,7 @@
                 <Button text="Actualizar" onAction="#onActualizarProducto"/>
                 <Button text="Eliminar" onAction="#onEliminarProducto"/>
                 <Button text="Siguiente estado" onAction="#onSiguienteEstado"/>
+                <Button text="Etiqueta de despacho" onAction="#onEtiquetaDespacho"/>
                 <Button text="Limpiar" onAction="#onLimpiarProducto"/>
             </HBox>
 

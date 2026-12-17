@@ -14,7 +14,9 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.util.StringConverter;
-
+import java.text.NumberFormat;
+import java.util.List;
+import java.util.Locale;
 public class MainController {
 
     private final IClienteDAO clienteDAO = new ImpDAOClienteMySQL();
@@ -24,7 +26,7 @@ public class MainController {
     @FXML private TableView<Cliente> tablaClientes;
     @FXML private TableColumn<Cliente, String> colRut, colNombre, colTelefono, colCorreo;
     @FXML private TextField txtRut, txtNombre, txtTelefono, txtCorreo;
-
+    @FXML private Label lblTotalCliente;
     //Productos
     @FXML private TableView<ProductoPedido> tablaProductos;
     @FXML private TableColumn<ProductoPedido, String> colIdProd, colTipoProd, colNombreProd,
@@ -62,9 +64,31 @@ public class MainController {
                 txtCorreo.setText(c.getCorreo());
                 txtRut.setDisable(true);
             }
+            actualizarTotalCliente(c);
         });
+        actualizarTotalCliente(null);
     }
+    private void actualizarTotalCliente(Cliente cliente) {
+        if (cliente == null) {
+            lblTotalCliente.setText("Selecciona un cliente para ver el total de sus productos.");
+            return;
+        }
+        try {
+            List<ProductoPedido> delCliente = productoDAO.listarTodos().stream()
+                    .filter(p -> p.getCliente().getRut().equals(cliente.getRut()))
+                    .toList();
 
+            double total = delCliente.stream()
+                    .mapToDouble(ProductoPedido::calcularCostoProducto)
+                    .sum();
+
+            NumberFormat clp = NumberFormat.getIntegerInstance(Locale.of("es", "CL"));
+            lblTotalCliente.setText(delCliente.size() + " producto(s) — Total a pagar: $"
+                    + clp.format(Math.round(total)));
+        } catch (PersistenciaException ex) {
+            mostrarError(ex.getMessage());
+        }
+    }
     private void cargarClientes() {
         try {
             var clientes = FXCollections.observableArrayList(clienteDAO.listarTodos());
@@ -218,6 +242,7 @@ public class MainController {
             String tipo = cmbFiltroTipo.getValue();
             tablaProductos.setItems(FXCollections.observableArrayList(
                     productoDAO.buscarYFiltrar(texto, tipo)));
+            actualizarTotalCliente(tablaClientes.getSelectionModel().getSelectedItem());
         } catch (PersistenciaException ex) {
             mostrarError(ex.getMessage());
         }
@@ -245,7 +270,19 @@ public class MainController {
         }
     }
 
+    @FXML
+    private void onEtiquetaDespacho() {
+        ProductoPedido sel = tablaProductos.getSelectionModel().getSelectedItem();
+        if (sel == null) { mostrarError("Selecciona un producto de la tabla."); return; }
 
+        if (sel instanceof Embalable e) {
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Etiqueta de despacho");
+            alerta.setHeaderText("Producto " + sel.getId() + " - " + sel.getNombre());
+            alerta.setContentText(e.generarEtiquetaDespacho());
+            alerta.showAndWait();
+        }
+    }
     @FXML
     private void onBuscarProducto() {
         cargarProductos();
